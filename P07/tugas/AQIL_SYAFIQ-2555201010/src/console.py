@@ -3,31 +3,28 @@
 
 def terjemahkan_perintah(perintah: str) -> str:
     """Menerjemahkan perintah pengguna menjadi pesan."""
-    hasil = ""
+    pesan = {
+        "bantuan": "Perintah: bantuan, daftar, sewa, pegawai, keluar.",
+        "daftar": "Menampilkan daftar alat pertanian.",
+        "sewa": "Membuka layanan penyewaan alat.",
+        "pegawai": "Menampilkan daftar pegawai.",
+        "keluar": "Terima kasih telah menggunakan SIPALA.",
+    }
 
-    match perintah.strip().lower().split():
-        case ["bantuan"]:
-            hasil = "Perintah: bantuan, daftar, sewa, pegawai, keluar."
+    bagian = perintah.strip().lower().split()
 
-        case ["daftar"]:
-            hasil = "Menampilkan daftar alat pertanian."
-
-        case ["sewa"]:
-            hasil = "Membuka layanan penyewaan alat."
-
-        case ["pegawai"]:
-            hasil = "Menampilkan daftar pegawai."
-
-        case ["keluar"]:
-            hasil = "Terima kasih telah menggunakan SIPALA."
-
+    match bagian:
         case ["cari", kode] if kode:
-            hasil = f"Mencari alat dengan kode {kode.upper()}."
+            return f"Mencari alat dengan kode {kode.upper()}."
 
         case ["cari"]:
-            hasil = "Masukkan kode alat yang ingin dicari."
+            return "Masukkan kode alat yang ingin dicari."
+
+        case ["cari", *_]:
+            return "Perintah 'cari' menerima satu kode alat saja."
+
+        case [nama_perintah] if nama_perintah in pesan:
+            return pesan[nama_perintah]
 
         case _:
-            hasil = "Perintah tidak dikenal. Ketik 'bantuan' untuk melihat bantuan."
-
-    return hasil
+            return "Perintah tidak dikenal. Ketik 'bantuan' untuk melihat bantuan."

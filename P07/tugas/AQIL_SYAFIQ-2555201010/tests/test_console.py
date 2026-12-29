@@ -1,4 +1,4 @@
-﻿"""Pengujian penerjemah perintah konsol."""
+"""Pengujian penerjemah perintah konsol."""
 
 import pytest
 from src.console import terjemahkan_perintah
@@ -49,3 +49,14 @@ def test_perintah_asing_dengan_banyak_argumen() -> None:
 
 def test_perintah_asing_kata_acak() -> None:
     assert "tidak dikenal" in terjemahkan_perintah("xyz123")
+
+
+@pytest.mark.parametrize(
+    "perintah",
+    [
+        "cari TR-01 tambahan",
+        "cari TR-01 TR-02",
+    ],
+)
+def test_cari_dengan_argumen_berlebih(perintah: str) -> None:
+    assert "satu kode alat saja" in terjemahkan_perintah(perintah)
